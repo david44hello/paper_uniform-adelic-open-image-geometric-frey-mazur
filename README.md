@@ -1,7 +1,8 @@
 # Serre's Open Image and Frey–Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v1` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25319862](https://doi.org/10.5281/zenodo.25319862)
 
 This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Serre's Open Image and Frey–Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations*.
 
