@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
+title: "Serre's Open Image and Frey–Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations (Lean 4 Companion)"
+type: software
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "1"
+date-released: "2026-12-17"
+repository-code: "https://github.com/david44hello/paper_uniform-adelic-open-image-geometric-frey-mazur"
+license: "Apache-2.0"
+preferred-citation:
+  type: article
+  title: "Serre's Open Image and Frey–Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations"
+  authors:
+    - family-names: "Goel"
+      given-names: "Dave"
+      orcid: "https://orcid.org/0009-0008-7568-1943"
+  year: 2026

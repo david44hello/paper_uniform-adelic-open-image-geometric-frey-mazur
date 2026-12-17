@@ -1,0 +1,501 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Serre's Open Image and Frey--Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\begin{stmtplain}}{\end{stmtplain}}
+
+\title[Uniform open image and Frey--Mazur]{Serre's Open Image and Frey--Mazur Go Uniform for Abelian Families with Enough Rank-One Degenerations}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G10, 14D05; Secondary 11F80, 14D07, 14K25}
+\keywords{open image theorem, geometric monodromy, abelian varieties over function fields, Frey--Mazur conjecture, Tate conjecture, theta functions, semistable degeneration}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let \(K\) be the function field of a smooth projective complex curve of genus \(b\). Fix \(g\) and a positive proportion \(\delta{}\). Consider absolutely simple principally polarized abelian varieties over \(K\) of dimension at most \(g\), with everywhere semistable reduction, at least one bad fiber, and toric rank one at a proportion at least \(\delta{}\) of their bad fibers. We prove a uniform form of Serre's open image theorem for this class. For any \(r\) pairwise geometrically nonisogenous members, the joint adelic image contains the full principal congruence subgroup of a level depending only on \(g\), \(b\), \(\delta{}\) and \(r\) in the product of the symplectic groups. Neither the families nor the number, positions or multiplicities of their bad fibers are fixed. The largest exceptional prime is bounded polynomially in \((b+1)/\delta{}\) for fixed \(g\) and \(r\).
+
+We also prove a uniform integral Tate theorem. For any two members \(A\) and \(B\) and every positive integer \(n\), the cokernel of the natural map from \(K\)-homomorphisms modulo \(n\) to Galois-equivariant homomorphisms from \(A[n]\) to \(B[n]\) is killed by one integer depending only on \(g\), \(b\) and \(\delta{}\). In particular an isomorphism at any sufficiently large level forces a \(K\)-isogeny, with no pairing condition and no primality restriction on the level.
+
+The key estimate compares the weight of a determinant of theta values on torsion subgroups with its orders of vanishing at degenerations. Applied to orthogonal subgroups and to graphs, it controls both invariant subspaces and correlations between distinct families. In fact \(b\) and \(\delta{}\) may be replaced by a bound on the ratio of the logarithmic Euler characteristic \(2b-2+s\) to the number of rank-one fibers, where \(s\) counts the bad fibers of each family. Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Lean's library does not yet contain abelian varieties over function fields, their monodromy and N\'eron models, or Siegel theta functions, so Theorems~A and~B themselves are not formalized; selected elementary steps of their proofs in Sections~1--9 (the ratio bound after (1), the Cayley and Gaussian identities behind the metric, the counting and width estimates of Lemmas~3.1, 4.1 and~4.2 including the short primitive vector, the tensor and sign identities that exclude graphs, elementary steps of Lemma~6.1 and Proposition~6.2, the congruence and Lie algebra identities of Sections~7 and~8, the polynomial bound on the expression (20) for $B_g(U)$, and the lattice and scalar lemmas behind the integral Tate theorem) are verified in Lean~4, with no assumption beyond their stated hypotheses. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_uniform-adelic-open-image-geometric-frey-mazur/tree/v1/lean}}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Statements}
+
+\begin{itemize}
+\tightlist
+\item
+  For families with enough rank-one degenerations we bound the adelic level of the geometric monodromy group, uniformly over the families and simultaneously for products. Even at a small prime \(\ell\) the bound does not involve the degree of the moduli map.
+\item
+  We give a uniform bound for the obstruction to lifting arbitrary homomorphisms of finite torsion modules. This yields a geometric Frey--Mazur theorem for the same families.
+\item
+  The dependence on the base is through a ratio of two integers. Thus the bounds apply also with unbounded base genus when the number of toric rank-one fibers grows sufficiently rapidly relative to the genus and the other bad fibers.
+\end{itemize}
+
+Let \(C\) be a smooth projective connected complex curve of genus \(b\), \(K=\mathbb C(C)\), and \(G_K=\operatorname{Gal}(\bar K/K)\). For a semistable abelian variety \(A/K\) let \(s_A\) be the number of bad fibers and \(t_A\) the number of fibers of toric rank one, meaning that the torus in the connected special fiber of the N\'eron model has dimension one. We consider absolutely simple principally polarized varieties of dimension between \(1\) and \(g\), with everywhere semistable reduction and
+\[
+ t_A>0,\qquad \frac{2b-2+s_A}{t_A}\le U,\qquad U\ge1 . \tag{1}
+\]
+If \(t_A\ge\delta s_A>0\) (necessarily \(0<\delta\le1\), since \(t_A\le s_A\)) we can take \(U=(2b+1)/\delta\). Denote the full Tate module by \(\widehat T A\). The image on it preserves the Weil pairing since the constants contain all roots of unity. Fix compatible generators for these roots and choose symplectic bases.
+
+\begin{stmt}{Theorem A}
+There exists an integer \(M=M(g,U,r)>0\) such that for any \(r\) pairwise geometrically nonisogenous members \(A_i\) of dimensions \(d_i\) over the same \(K\), the image on \(\prod_i\widehat T A_i\) contains
+\[
+ \ker\left(\prod_i\operatorname{Sp}_{2d_i}(\widehat{\mathbb Z})
+   \longrightarrow \prod_i\operatorname{Sp}_{2d_i}(\mathbb Z/M)\right). \tag{2}
+\]
+The image contains the whole factor at each prime above the explicit bound \(B_g(U)\) in (20), supported at that prime alone. With constants depending only on \(g\), the bound \(B_g(U)\) is at most a constant times \(U^{6g(2g+1)^2}\) (independent of \(r\)).
+\end{stmt}
+
+The proof gives no effective estimate here for the depths at the remaining primes \(\ell\le B_g(U)\), so \(M\) is ineffective while \(B_g(U)\) is effective.
+
+\begin{stmt}{Theorem B}
+There is an (ineffective) integer \(E=E(g,U)>0\) annihilating the cokernel of
+\[
+ \operatorname{Hom}_K(A,B)/n\longrightarrow
+ \operatorname{Hom}_{G_K}(A[n],B[n]) \tag{3}
+\]
+for any two members, including \(A=B\), and any positive integer \(n\). If \(A[n]\) and \(B[n]\) are isomorphic as Galois modules for one \(n>E\), then \(A\) and \(B\) are isogenous over \(K\).
+\end{stmt}
+
+The rank-one condition is quantitative. We allow arbitrary other semistable fibers but do not obtain a bound independent of their number from just one rank-one fiber. Only the prime threshold \(B_g(U)\) in Theorem A is effective; both \(M\) and \(E=2H_0^2\) depend on the compactness argument of \S{}8. The constants above are uniform also in the choice of \(C\). We work over complex function fields throughout.
+
+\subsection{Related results}
+
+Hall \cite{H} and Arias-de-Reyna, Gajda and Petersen \cite{AGP} proved large-image theorems over number fields and finitely generated fields, respectively, for varieties of Hall type, using a toric rank-one place and trivial geometric endomorphism ring. We use the transvection criterion of \cite{ADW}. The issue here is uniformity for varying geometric families, including bounds at a fixed prime and independence between families. Bakker and Tsimerman \cite{BT} proved geometric Frey--Mazur at prime level for nonisotrivial elliptic curves with a bound in terms of gonality. For the elliptic prime-level conclusion, \cite{BT} requires only a gonality bound and allows nonsemistable reduction (gonality and (1) are incomparable in general). We address all dimensions under (1), all composite levels, and integral cokernel bounds.
+
+We acknowledge the determinant and specialization strategy of Looper and Yap \cite{LY} for small points and the work of Sajadi \cite[{Theorem 1.1}]{S}, who proves a geometric Frey--Mazur theorem at sufficiently large prime-to-characteristic levels for nonisotrivial semistable elliptic curves over function fields of bounded genus (introducing a rescaled torsion graph and signed diagonals); relative to \cite{S} in dimension one, our results add arbitrary composite levels \(n\), the integral cokernel bound (3), the uniform adelic congruence level, and the ratio formulation (1), and extend to arbitrary dimension. Huang \cite{HY} has announced joint work with Yap on isogeny estimates including geometric Frey--Mazur cases for abelian surfaces. We use none of these results as inputs. We compute directly with the orthonormal determinant of theta values and its expansions at the punctures. The same calculation controls the integral monodromy matrices at higher-rank degenerations, a point needed when the two lists of bad fibers are different.
+
+\subsection{Outline}
+
+At a rank-one degeneration an invariant subgroup of prime-order level and its annihilator cannot both project nontrivially in the degenerating direction if the width is prime to the level. A positive proportion of such constraints on either subgroup is too expensive for a theta determinant of nonzero rank, by \S{}\S{}2--4. An estimate for prime powers gives irreducibility for open subgroups in compact limits. Sections 5--6 exclude coincidences of projective representations by the same determinant on a product. Sections 7--8 use local inertia to separate the primes, and show that a loss of uniformity at fixed prime would produce a diagonal relation of unbounded precision. Section 9 deduces the integral assertion, allowing for the distinction between geometric isogenies and isogenies over \(K\).
+
+\section{Local periods and curvature}
+
+Write \(d=\dim A\). The integral monodromy on homology of a fiber over the good locus preserves the unimodular alternating form of the principal polarization. Its closure on all finite levels is the geometric Galois image (by the Riemann existence theorem, comparing algebraic and analytic finite \'etale covers). Indeed, the finite \'etale covers trivializing torsion have the same connected components analytically and algebraically, and the analytic identification of \(A[n]\) with homology modulo \(n\) respects parallel transport. We use the same argument for products. We may take the base point above a generic point of a countable field of definition inside \(\mathbb C\). In more detail, descend the curve, the families and their polarizations to a countable algebraically closed field, then embed the function field of that curve into \(\mathbb C\) over this field. This gives a complex fiber where absolute simplicity and pairwise geometric nonisogeny persist. A contrary abelian subvariety or isogeny would spread out over a finitely generated extension of the geometric generic field and specialize back, preserving dimension or isogeny degree after shrinking.
+
+\subsection{The integral matrix at a puncture}
+
+At a puncture \(v\) of toric rank \(a\), the monodromy \(T\) has \((T-I)^2=0\) and \(\operatorname{rank}(T-I)=a\). These are the semistable monodromy formulas of Grothendieck (SGA 7 I, Exp. IX, \S{}\S{}2.2.5, 3.5--3.5.2; see \cite[{\S{}\S{}3--4, especially Remarks 3.4(a) and (4.4)--(4.11)}]{I}). One can read the ranks on a single Tate module, since a positive circuit acts on all finite torsion levels as a compatible generator of local inertia. The comparison follows by taking roots of a uniformizer on the punctured disk. More explicitly, for the inertia invariants in the Tate module \cite[{(4.7)--(4.8)}]{I} gives corank \(a\) and the action is linear in the tame character, with square-zero coefficient. Thus the positive circuit has the asserted rank over \(\mathbb Q_\ell\) (not necessarily modulo \(\ell\)) even when the width is divisible by \(\ell\). The sign of the form in \cite{I} will play no role.
+
+The saturated image of \(T-I\) is isotropic by symplecticity and the square-zero identity. Complete an integral basis of it to a symplectic basis. In the resulting coordinates, in which a point is written \(z=\tau x+y\) with \(x,y\) real modulo \(\mathbb Z^d\), continuation adds \(Mx\) to \(y\), with
+\[
+ M=\begin{pmatrix}Q_v&0\\0&0\end{pmatrix},\qquad
+ \tau(t)=\frac{\log t}{2\pi i}M+H(t). \tag{4}
+\]
+Here \(t\) is a local parameter, \(Q_v\) is symmetric integral of size \(a\) and full rank, and \(\tau\) is the symmetric period matrix with positive imaginary part. The determinant of \(Q_v\) is independent of the chosen symplectic basis, being the product of the nonzero Smith factors. For rank one put \(m_v=Q_v\) as a scalar, choose the primitive image vector \(e_v\), and use the sign convention
+\[
+ (T-I)u=m_v\beta_v(u)e_v,\qquad \beta_v(u)=\langle u,e_v\rangle=x_1 . \tag{5}
+\]
+The two possible choices of the generator change both signs. We call \(x_1\) the rank-one coordinate of a torsion point. It belongs to \(\mathbb Q/\mathbb Z\). At level \(n\) we also write it in \(\mathbb Z/n\) by multiplying by \(n\).
+
+For clarity, the regularity and positivity assertions needed in (4) follow directly from the period map. For each integral vector \(u\), \(\exp(2\pi i u^t\tau u)\) is single-valued, bounded and nonvanishing on the punctured disk. Its order at the origin is its winding number \(u^tMu\). Thus \(M\) is positive semidefinite, \(Q_v\) positive definite, and \(u^tHu\) extends holomorphically by a logarithm of a unit. Polarization gives the extension of \(H\). On the real kernel of \(M\) the imaginary part of \(H(0)\) is positive definite by the minimum principle on each nonzero vector. In particular, writing \(Y=\operatorname{Im}\tau\), one has
+\[
+ \log\det Y=a\log(-\log |t|)+O(1).
+\]
+The radial derivative times \(|t|\) tends to zero uniformly in angle by the same block expansion: indeed, from (4) and the Schur complement formula for \(Y^{-1}\), \(\operatorname{tr}(Y^{-1}M)=2\pi a/(-\log|t|)+O((\log|t|)^{-2})\), so \(|t|\partial_{|t|}\log\det Y=O(1/|\log|t||)\). All assertions apply to a smooth fiber with \(M=0\) as well. Ramification of index \(e\) replaces \(M\) by \(eM\).
+
+\subsection{The available degree}
+
+Denote by \(h(A)\) the integral on the good locus of the nonnegative form
+\[
+ \omega_A=-\frac{i}{2\pi}\partial\bar\partial\log\det Y .
+\]
+A change of symplectic frame changes \(\log\det Y\) by a harmonic function. The integral is additive on products and multiplies by the degree on finite covers, including ramified ones. For a nonconstant period map we have the Arakelov bound (compare \cite[{(0.0.2)}]{VZ}, where \(\deg F^{1,0}=h(A)\) by Mumford's good-metric theorem and the flat summand has \(\deg N^{1,0}=0\))
+\[
+ 0<h(A)\le \frac{d}{2}(2b-2+s_A). \tag{6}
+\]
+We give a self-contained direct metric proof to fix the normalization. The good locus is hyperbolic, since otherwise its universal cover would admit only constant maps to the bounded realization of Siegel space. Nonzero unipotent translation in (4) excludes a constant map. On the covering disk center at any point and move its period matrix to \(iI\) by a real symplectic transformation. In Cayley coordinates \(Z=(\tau-iI)(\tau+iI)^{-1}\) one has \(Z(0)=0\), \(\|Z\|_{\mathrm{op}}<1\). Applying Schwarz\textquotesingle s lemma to matrix coefficients between unit vectors gives \(\|Z'(0)\|_{\mathrm{op}}\le1\). With disk coordinate \(x+iy\) we have
+\[
+ Y=(I-Z^*)^{-1}(I-Z^*Z)(I-Z)^{-1},\qquad
+ d\mu_{\mathrm{hyp}}(0)=4\,dx\wedge dy .
+\]
+Up to a harmonic term, \(\log\det Y\) is \(\log\det(I-Z^*Z)\). Thus \(\omega_A\) at that point is at most \(d/(4\pi)\) times hyperbolic area for curvature \(-1\). Gauss--Bonnet gives (6), since the area is \(2\pi(2b-2+s_A)\).
+
+\section{Evaluation on a finite subgroup}
+
+\subsection{An interpolation bound}
+
+Use the following polynomial for positive integers \(d\) and \(q\):
+\[
+ P_d(q)=(d!\,q^d)^{(d+1)^2}. \tag{7}
+\]
+We use it only for multiples \(q\) of four. Let \(X\) be a simple principally polarized complex abelian variety, or a product of two nonisogenous simple principally polarized varieties with the product polarization. Set \(d=\dim X\), and let \(\Theta\) represent the polarization. Say that a finite subgroup \(W\) has large projections at order \(q\) if its image in each of these one or two factors has cardinality greater than \(P_d(q)\).
+
+\begin{stmt}{Lemma 3.1}
+Under this size hypothesis evaluation of \(H^0(X,q\Theta)\) on \(W\) is injective.
+\end{stmt}
+
+\begin{proof}
+Embed by \(q\Theta\), of degree \(D_\Theta=d!\,q^d\) by Riemann--Roch and the principal polarization \cite[{Theorem 13.3}]{M} (see also \cite[{\S{}16}]{Mu}). For clarity, the very ampleness of \(3\Theta\) \cite[{Remark 7.3}]{M} (see also \cite[{\S{}17}]{Mu}) suffices. Given a subscheme of length two, choose a translate of an effective \((q-3)\Theta\) avoiding its support. By the theorem of the square \cite[{\S{}6}]{M}, translating \(3\Theta\) to compensate gives sum linearly equivalent to \(q\Theta\) (the two translation parameters \(u,v\) satisfy \((q-3)u+3v=0\)). Thus restriction surjects on every such subscheme. In this embedding translation preserves degrees by algebraic equivalence. We recall an elementary bound for intersections. Given any collection of closed sets each of total degree at most \(E_0\ge 1\) in projective space and a starting variety of dimension at most \(d\) and degree \(D_0\), the intersection with all the sets has at most \(D_0 E_0^d\) total degree, counting irreducible components without multiplicity. At a component not contained in every set, intersect with one that cuts it properly in the sense of lowering dimension, and continue on the new components. The sum of their degrees is at most \(E_0\) times the parent degree. Indeed the projective join (projectivization of the product of their affine cones in \(\mathbb P^{2N+1}\)) has degree the product of their degrees (multiply their graded Hilbert series), and the diagonal is imposed by successive linear equations, each of which can only decrease the total degree. This also accounts for excess intersections. The dimension drops at each cut, and a point either survives or disappears.
+
+If a divisor \(D'\) in the system contains \(W\), the closed set
+\[
+ Z=\bigcap_{w\in W}(D'-w)
+\]
+contains \(W\), is proper and stable by \(W\), and has degree at most \(D_\Theta^d\le D_\Theta^{d+1}\), starting with \(D'\) of dimension \(d-1\). Choose an irreducible component \(Y_0\) of \(Z\). Its stabilizer in \(W\) has index at most \(D_\Theta^{d+1}\). Its full stabilizer \(H\) in \(X\) equals the intersection of \(Y_0-y\) over \(y\in Y_0\), since inclusion of an irreducible translate in \(Y_0\) implies equality. Starting with one translate gives at most \((D_\Theta^{d+1})^d\) components since \(\dim Y_0\le d-1\). The proper connected abelian subvariety \(H^0\) has zero projection to some factor. Indeed if it surjects onto both simple factors then either a kernel contains a whole factor, forcing \(H^0=X\), or both kernels are finite, giving an isogeny between the factors. Thus the image of \(W\) in one factor has order at most \(D_\Theta^{d+1}(D_\Theta^{d+1})^d=P_d(q)\), a contradiction.
+\end{proof}
+
+\subsection{The determinant and its metric}
+
+Continue with the hypotheses on \(X\), \(q\) (a positive multiple of four), and \(W\) (large projections at order \(q\)) of \S{}3.1 at the generic complex fiber, with \(X\) now denoting the family of total dimension \(d\). Suppose \(W\) is invariant under monodromy on a connected finite cover of the common good locus. Take a connected component of a further finite cover trivializing its points, working throughout with connected covers. Compactify and normalize the cover, writing \(f\) for the resulting map to the original base and \(e_w\) for its ramification indices. We allow extra punctures. At a generic complex fiber as in \S{}2, Lemma 3.1 gives \(L=q^d\) columns from \(W\) forming a nonsingular evaluation matrix. Continue precisely these columns on the cover. No assumption of genericity on the moduli image is needed.
+
+In the local frame of \S{}2 the order-\(q\) basis \cite[{pp. 1--2 of the author version}]{GS} (uniquely determined up to one Fourier coefficient per residue class \(a\in(\mathbb Z/q)^d\) via integer periodicity and the \(\tau v\)-shift relation \(c_{m+qv}=c_m\exp(\pi i(2m^t\tau v+qv^t\tau v))\)) consists of the series
+\[
+ \theta_a(\tau,z)=\sum_{k\in\mathbb Z^d}
+ \exp\big(\pi i q(u^t\tau u+2u^t z)\big),\qquad
+ u=k+a/q,\quad a\in(\mathbb Z/q)^d .
+\]
+For the column \(z_j=\tau x_j+y_j\) use the holomorphic entry
+\[
+ F_{aj}=\exp(\pi i q x_j^t\tau x_j)\,\theta_a(\tau,z_j)
+ =\sum_{k\in\mathbb Z^d}
+ \exp\big(\pi i q((u+x_j)^t\tau(u+x_j)+2u^t y_j)\big). \tag{8}
+\]
+Lifts of \(x_j,y_j\) are rational and locally constant in flat coordinates. Completing the square in (8) shows that the absolute value of each entry is exactly the pointwise metric norm below. Put \(F=\det(F_{aj})\). We verify the weight directly, so that there is no need to choose a common multiplier for different rational characteristics.
+
+The squared pointwise norm of an order-\(q\) section is its squared absolute value times \(\exp(-2\pi q x^tY x)\). Automorphy under lattice translation follows from the series. The curvature is translation invariant, and the metric of this curvature is unique up to a constant on the compact torus. For even \(q\) the bundle is independent up to isomorphism of the symmetric theta representative since any two differ by two-torsion. The \(L^2\) inner product for Haar probability makes the basis orthogonal, by integration in \(y\). Integration in \(x\) then gives each squared norm as
+\[
+ \int_{\mathbb R^d}\exp(-2\pi q x^tYx)\,dx=\det(2qY)^{-1/2}.
+\]
+Thus the squared norm of the determinant in an orthonormal basis and unit evaluation frames equals
+\[
+ \det(2qY)^{L/2}|F|^2. \tag{9}
+\]
+Changing the metric by a scalar cancels in this expression. In particular it is single-valued and frame independent, with weight \(L/2\).
+
+\subsection{Vanishing at a puncture}
+
+At \(w\) over \(v\), substitute (4) in (8). In a local parameter the exponents, up to terms holomorphic at zero, are
+\[
+ \frac{q e_w}{2}(k+a/q+x_j)^t M(k+a/q+x_j). \tag{10}
+\]
+This assertion includes the abelian part of the degeneration. After a finite root of the parameter clears denominators the series converges normally down to zero. In fact the regular imaginary part is uniformly positive on the kernel block. Completing squares there bounds its quadratic form below by a positive multiple of the squared kernel coordinates minus a constant times the squared active coordinates. The logarithmic term dominates the latter on a sufficiently small disk. This gives a summable Gaussian majorant and proves the asserted expansion, including when some leading coefficients vanish. The determinant has a finite rational order \(\nu_w\ge0\) in the original parameter, since its germ cannot vanish identically by analytic continuation from the nonsingular fiber. Fractional orders are divided by the degree of the auxiliary root.
+
+By (9) the sum of the puncture orders satisfies
+\[
+ \sum_w \nu_w \ \le\ \frac{L}{2}\deg(f)\,h(X). \tag{11}
+\]
+Indeed apply the divisor formula \((i/2\pi)\partial\bar\partial\log |F|^2\) on the smooth locus and integrate the logarithm of (9) on the compact curve as a distribution. Its total Laplacian is zero. The curvature term contributes \(-(L/2)f^*\omega_X\). The \(\log\det Y\) term contributes no point mass by \S{}2.1, while the logarithm of the Puiseux determinant contributes its order. Interior zeros contribute nonnegatively.
+
+Suppose at \(w\) a primitive integral linear form \(\lambda\) on the \(x\)-coordinates kills every point of \(W\) modulo \(\mathbb Z\) and
+\[
+ M[u]\ge\tfrac12\lambda(u)^2\qquad (u\in\mathbb R^d).
+\]
+At least half the rows have \(\lambda(a/q)\) at distance at least \(1/4\) from \(\mathbb Z\), by primitivity and \(4\mid q\). Every entry in each such row has order at least \(q e_w/64\). Therefore, if \(\mathcal T\) is any set of these punctures, possibly with different forms, then
+\[
+ \nu_w\ge Lq e_w/128,\qquad
+ q\sum_{w\in\mathcal T} e_w \ \le\ 64\deg(f)\,h(X). \tag{12}
+\]
+This applies to \(x_1\) at a rank-one fiber, and to \(x_1-x'_1\) or \(x_1+x'_1\) at two simultaneous rank-one fibers, since their widths are positive integers. Both the condition on \(W\) and the weighted count pull back to further covers, the count multiplying by the cover degree. Only one nonsingular minor at one fiber entered the proof. We did not require nonzero theta constants at a particular cusp, or nonvanishing of any particular leading coefficient.
+
+\section{Widths and invariant subgroups}
+
+Take \(g\ge 1\) and \(U\ge 1\) as in \S{}1. Write \(t_A\) for the number of toric rank-one fibers. We have \(h(A)\le g U t_A/2\). For each bad fiber write \(a_v\) for its toric rank and put \(d_v=(\det Q_v)^{1/a_v}\). Define
+\[
+ R=2P_g(4)+1,\qquad \mathcal C=32g^2R^2,\qquad D=\lceil 8\mathcal CU\rceil,\qquad
+ q=4\lceil 256 g U D^2\rceil . \tag{13}
+\]
+
+\begin{stmt}{Lemma 4.1}
+For each member,
+\[
+ \sum_{v\ {\mathrm{bad}}} d_v\le \mathcal C U t_A. \tag{14}
+\]
+\end{stmt}
+
+\begin{proof}
+Apply \S{}3 to \(W=A[R]\) at order four. The odd integer \(R\) need not be prime. Put \(a=a_v\). For the positive definite matrix \(Q=Q_v\) there is a primitive integral row \(\lambda\) with
+\[
+ \lambda Q^{-1}\lambda^t \le 4a/d_v,\qquad
+ Q[u]\ge d_v\lambda(u)^2/(4a).
+\]
+Indeed the lattice \(Q^{-1/2}\mathbb Z^a\) has covolume \(d_v^{-a/2}\). Two points of a cube of side \(2/\sqrt{d_v}\) agree modulo the lattice by integration over a fundamental domain. Take their nonzero difference and divide out any common factor. The second inequality is Cauchy--Schwarz. Extend the row by zeros in the kernel directions.
+
+On half the rows in (8) the value of \(\lambda\) on the row index is odd. For any column from \(A[R]\) the distance of \(\lambda(a_{\mathrm{row}}/4+x_j)\) from \(\mathbb Z\) is at least \(1/(4R)\), since \(R\) is odd. Formula (10) now gives \(\nu_w/L\ge e_w d_v/(64gR^2)\). Sum and apply (11) to get \(\sum d_v\le32gR^2 h(A)\le16g^2R^2 U t_A\le \mathcal C U t_A\), proving (14).
+\end{proof}
+
+Consequently at most \(t_A/8\) places have \(d_v>D\). At all other bad fibers each Smith factor divides an integer at most \(D^g\). At rank one the stronger bound \(m_v\le D\) holds. These are bounds for a large set of places, with no separate bound on the total number of places.
+
+\begin{stmt}{Lemma 4.2}
+Fix an integer \(J\ge1\). Let \(\Gamma'\) be an open subgroup of index at most \(J\) in the \(\ell\)-adic monodromy image (for example, the inverse image of a subgroup of index at most \(J\) at level \(\ell^k\)). Suppose a \(\Gamma'\)-stable submodule \(W\) of \(A[\ell^k]\) and its annihilator \(W^\perp\) both contain primitive vectors (vectors of order \(\ell^k\)). Then, putting \(a=\lceil k/2\rceil\),
+\[
+ \ell^{k-a}\le JD\,P_g(q). \tag{15}
+\]
+At level \(k=1\), such a subspace is impossible for \(\ell>\max(JD,P_g(q))\).
+\end{stmt}
+
+\begin{proof}
+Pull back to the connected finite cover of degree \(j\le J\) corresponding to the preimage of \(\Gamma'\) on the good locus. Over a rank-one place of width at most \(D\) and at any point \(w\) of that cover the inertia relation gives
+\[
+ e_w m_v \beta_v(u)\beta_v(y)=0\bmod\ell^k
+ \quad (u\in W,\ y\in W^\perp).
+\]
+Use a path to \(w\) to take all coordinates in this formula. If \(h=\max(0,k-\lfloor\log_\ell(JD)\rfloor)\), the two coordinate ideals have valuations adding to at least \(h\), taking valuation \(k\) for zero. Hence on one of the submodules the coordinate vanishes modulo \(\ell^c\), with \(c=\lceil h/2\rceil\). Weighting each point by its ramification index, one choice of submodule works on a set of \(w\) of total weight \(\sum e_w\ge 7jt_A/16\). Its image by multiplication by \(\ell^{k-c}\), that is, its reduction to level \(\ell^c\) is stable and has order at least \(\ell^c\) when \(c>0\). If \(\ell^c>P_g(q)\), (12) applied to that reduction forces
+\[
+ q\cdot 7jt_A/16\le 64j h(A)\le 32jgU t_A ,
+\]
+contrary to (13). Thus \(\ell^c\le P_g(q)\). Since \(2c\ge h\ge k-\log_\ell(JD)\), we get \(\ell^k\le JD\,P_g(q)^2\), which implies (15) upon taking square roots and using \(k-a\le k/2\) and \(JD\ge1\). For \(k=1\) and \(\ell>JD\) we have \(c=1\), giving the sharper assertion.
+\end{proof}
+
+Two consequences will be used separately.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(\ell>\max(gD,P_g(q),3)\) the residual image is the full symplectic group. It contains a transvection by Lemma 4.1. In Theorem 1.1 of Arias-de-Reyna, Dieulefait and Wiese \cite{ADW} a proper nonzero invariant space is excluded by Lemma 4.2. A system of permuted proper symplectic blocks would give such a space over a cover of degree at most \(g\). The remaining case gives the full group, since the field is prime.
+\item
+  Fix \(\ell\) and take a converging sequence of closed monodromy images of fixed dimension in \(\operatorname{Sp}_{2d}(\mathbb Z_\ell)\). Convergence means eventual equality of reductions at every fixed depth. Every open subgroup of the limit acts irreducibly over \(\mathbb Q_\ell\). Indeed if one fixes a proper nonzero subspace, it preserves the saturated lattice in that subspace. The subgroup is the inverse image in the limit of its reduction at some depth. At any larger fixed \(k\) the corresponding subgroup of each sufficiently late image has the same index \(J\) and preserves the same lattice modulo \(\ell^k\). The same holds if the images were computed on a smaller common good locus, since removing more points surjects on fundamental groups. Both this reduction and its perpendicular contain primitive vectors by saturation and unimodularity. Choosing \(k\) to violate (15) gives the contradiction.
+\end{itemize}
+
+\section{Excluding graphs}
+
+Let \(A,B\) be geometrically nonisogenous members of the same dimension, and order them so that \(t=t_A\ge t_B\). Thus \(h(A\times B)\le g U t\). Use the common good locus. By Lemma 4.1 at least \(3t/4\) rank-one places of \(A\) have \(m_v\le D\) and either good reduction of \(B\) or \(d_v(B)\le D\). Call these the selected places. The matrix for a circuit at such a place in either family is taken with respect to the same path on the base.
+
+\begin{stmt}{Lemma 5.1}
+Let \(\ell>\max(D^g,P_{2g}(q),2)\). The residual representations of \(A,B\) cannot be intertwined up to signs by a symplectic similitude.
+\end{stmt}
+
+\begin{proof}
+Suppose \(F\) is such a similitude, with multiplier \(\mu\). The signs form a character trivial on local inertia, since both matrices for a circuit are unipotent. At every selected place conjugacy modulo \(\ell\) forces toric rank one also for \(B\). Indeed the ranks are preserved on reduction by the Smith factor bound. Write \(m,n\) for the two widths and \(\beta,\beta'\) for the coordinates in (5). The adjoint \(F^\dagger\) uses the two alternating forms, so \(F^\dagger F=\mu I\). For the two circuit matrices \(T,T'\) we have
+\[
+ F^\dagger(T'-I)F=\mu(T-I),\qquad
+ n\,(\beta' F)\otimes(\beta' F)=\mu m\,\beta\otimes\beta. \tag{16}
+\]
+The second relation follows by pairing the first with an arbitrary second vector. Thus \(\beta'F=z_v\beta\) with \(nz_v^2=\mu m\). Some pair of widths occurs at least \(3t/(4D^2)\) times. For those places \(z_v\) has at most two values differing by sign. Choose one root \(z\).
+
+On the connected cover of degree at most two killing the sign character \(\varepsilon\), use
+\[
+ W=\{(z u,Fu):u\in A[\ell]\}\subset(A\times B)[\ell].
+\]
+It is invariant there. At every lift of the chosen places one of the two signed coordinate relations of \S{}3.3 holds on \(W\). Indeed, \(z_v\) at a given place is independent of the choice of path on that cover; a base path change by a loop \(\gamma\) conjugates the two circuit matrices simultaneously and shifts \(\beta' F\) by \(\varepsilon(\gamma)=\pm 1\), which merely switches the two allowed signed relations \(x_1-x'_1\) and \(x_1+x'_1\). If \(j\) is the cover degree, (12) gives
+\[
+ q\cdot 3jt/(4D^2)\le 64j g U t , \tag{17}
+\]
+impossible by (13), since both projections are full.
+\end{proof}
+
+We need a version that tolerates a fixed denominator at one prime. Fix \(\ell\) and suppose the dimensions are constant along a sequence of such pairs, with symplectic bases chosen separately for each pair. Let \(G_i\) be the respective joint closed images at \(\ell\) and \(G\) their limit.
+
+\begin{stmt}{Lemma 5.2}
+There is no \(F\in\operatorname{GSp}_{2d}(\mathbb Q_\ell)\) between the two spaces such that
+\[
+ g_B F=\pm Fg_A\qquad ((g_A,g_B)\in G). \tag{18}
+\]
+\end{stmt}
+
+\begin{proof}
+If necessary pass to a subsequence and interchange the two families throughout, inverting \(F\). Scale \(F\) to be integral with a unit entry. Its multiplier \(\mu\) is then integral and nonzero. For every \(k\) and all sufficiently late \(i\), relation (18) holds modulo \(\ell^k\) throughout \(G_i\), by equality of the reductions of the groups and integrality of \(F\). For \(k\ge2\) the signs are unique since \(F\) has a unit entry. They form a character, trivial on all circuits for sufficiently large \(k\). Indeed a negative sign on a circuit would give
+\[
+ F\equiv -(T')^{-1} F T\pmod{\ell^k}.
+\]
+The operator \(X\mapsto (T')^{-1}XT\) is \(I+N\) with \(N^3=0\), by the two square-zero relations. Multiplication by \(4I-2N+N^2\) would give \(8F\equiv0\), impossible for \(k>3\).
+
+Take a sequence of depths \(k\to\infty\) for which the congruences hold, passing to late terms. All selected places of these pairs have rank one in the second family eventually. Otherwise choose one counterexample per offending term and pass to limits of the two integral circuit matrices at these places. In taking limits we keep the global bases in which \(F\) is fixed. The limits are conjugate over \(\mathbb Q_\ell\) by \(F\), but the first difference from identity has rank one and the second has rank zero or rank at least two. Indeed after passing to a subsequence of constant ranks, the bounded product of the nonzero Smith factors prevents a drop in rank. This proves the assertion uniformly over the selected places.
+
+Pass to a subsequence with a common pair \(m,n\) of widths occurring at least \(3t/(4D^2)\) times in each term. Equation (16) holds modulo \(\ell^k\). There is a fixed nonzero \(z\in\mathbb Z_\ell\) with \(nz^2=\mu m\), and for every fixed \(h\) and sufficiently late terms
+\[
+ \beta' F\equiv\pm z\beta\pmod{\ell^h} \tag{19}
+\]
+at all these places. In fact choose convergent subsequences of the two primitive coordinate rows. The limiting tensor equation over \(\mathbb Q_\ell\) implies proportionality with one of the two roots, which are integral by primitivity of the first row. Any failures at fixed \(h\) supply another convergent subsequence and the same two roots, a contradiction. This argument works at two as well, without dividing by two in a residue ring.
+
+Now use \(W=\{(z u,Fu):u\in A[\ell^h]\}\) on the cover killing the signs at depth \(k\ge h\). Its projections have sizes at least \(\ell^{h-v_\ell(z)}\) and \(\ell^h\). Choose \(h\) once so both exceed \(P_{2g}(q)\). Relation (19) and (12) again give (17).
+\end{proof}
+
+These lemmas address possible correlations between two symplectic images. The integral Tate theorem in \S{}9 will apply to arbitrary homomorphisms of torsion modules. No similitude hypothesis on such a homomorphism is needed.
+
+\section{The joint residual image}
+
+For this section let \(p\) be a prime at least five. Lemma 6.1 is classical (Dieudonn\'e); we include a self-contained proof to keep the passage from a common quotient to the exact similitude in Lemma 5.1 explicit.
+
+\begin{stmt}{Lemma 6.1}
+For a symplectic space \(V\) over \(\mathbb F_p\), of dimension \(2d\ge2\), the group \(S=\operatorname{Sp}(V)\) is perfect, has center \(\{\pm I\}\) and is simple modulo this center. Every automorphism of its projective quotient is induced by a linear similitude.
+\end{stmt}
+
+\begin{proof}
+Write \(U_x\) for the group \(u\mapsto u+a\langle u,x\rangle x\), \(a\in\mathbb F_p\), associated with a nonzero direction \(x\). These groups generate \(S\). Indeed one transvection carries one given nonzero vector to another if they pair nontrivially, by using the difference as direction. Otherwise use a vector outside the two orthogonal hyperplanes as intermediary. After matching a first basis vector, the same construction matches its symplectic partner while fixing the first vector. Both partners lie in the affine hyperplane pairing to one with the fixed vector, and there one can avoid the two proper hyperplane sections. The differences are orthogonal to the first vector. Now continue on the symplectic complement. Conjugating \(U_x\) by a symplectic dilation of \(x\) multiplies the parameter by any chosen nonzero square. Using a square different from one gives perfectness. A central element fixes every direction, hence is scalar and equals \(\pm I\).
+
+The projective action on lines is faithful and primitive. For \(d=1\) it is doubly transitive. Otherwise the two orbits on ordered pairs of distinct lines are distinguished by orthogonality, by completion to symplectic bases. Each relation gives a connected graph. For a nonorthogonal pair use a third line in the common perpendicular, and for an orthogonal pair use a line outside the two perpendicular hyperplanes. Thus every nontrivial normal subgroup of the projective group is transitive. Modulo this normal subgroup the images of all \(U_x\) are identical since they are carried into one another by the normal subgroup. The quotient is abelian, hence trivial by perfectness.
+
+To see intrinsically which subgroups are the images of \(U_x\), count symplectic bases in successive orthogonal complements to get
+\[
+ |S|=p^{d^2}\prod_{i=1}^d(p^{2i}-1).
+\]
+A Sylow \(p\)-subgroup is the product of the symmetric shears \((u,v)\mapsto(u+Bv,v)\) with \(B=B^t\) and the block diagonals \((A,A^{-t})\) with \(A\) upper unitriangular, of order \(p^{d^2}\) in total. An element of its center must have \(A=I\) since \(A\) fixes every symmetric matrix by congruence, in particular every \(xx^t\). Indeed \(Ax=\pm x\), and unipotence excludes the minus sign since \(p>2\). Invariance of \(B\) under all \(I+tE_{ij}\) with \(i<j\) now kills every row and column \(j>1\) by comparing coefficients of \(t\) and \(t^2\). This uses \(p>2\) again, in particular to deduce \(B_{1j}=0\) from \(2B_{1j}=0\). Its center is exactly one \(U_x\). The Sylow subgroup maps isomorphically to a Sylow subgroup in the projective quotient, so their centers recover precisely the groups indexed by lines.
+
+An automorphism therefore induces a permutation of lines, equivariant for the original action twisted by that automorphism. For \(d\ge2\) it preserves orthogonality, because two such subgroups commute precisely for orthogonal directions. Indeed conjugation moves the direction in the nonorthogonal case. Double perpendiculars then recover projective spans. For completeness, a permutation preserving these spans over a prime field is projectively linear. Compose with a projectivity to fix the coordinate points and the point with all coordinates one, a projective frame. In the affine chart with last coordinate one it fixes the origin and the directions of the axes, hence acts separately on the coordinates. The coordinate functions fix zero and one. Preservation of lines of slope one in coordinate planes, first through zero and then by parallelism, makes the functions equal and additive. They are the identity over the prime field. Directions then fix the hyperplane at infinity pointwise. The resulting linear representative before normalization is a similitude since the two alternating forms have the same orthogonals at every vector, so their associated maps to the dual are proportional. For \(d=1\) use a projectivity to fix \(\infty,0,1\). The normalized permutation normalizes the translations \(U_\infty\) on the affine line, so is additive there and again the identity. All projectivities in dimension two come from similitudes. Faithfulness gives the assertion about automorphisms.
+\end{proof}
+
+\begin{stmt}{Proposition 6.2}
+For
+\[
+ p>B_g(U):=\max\{3,gD,D^g,P_{2g}(q)\} \tag{20}
+\]
+the joint residual image of the tuple in Theorem A is the full product.
+\end{stmt}
+
+\begin{proof}
+Each projection is full by \S{}4. If the joint image is proper, choose a minimal subtuple with proper image. It projects onto the product \(H\) of all but the last factor and onto the last factor \(S\). The kernels on either side give a common nontrivial quotient. Explicitly, divide \(H\) by the elements occurring with identity in \(S\) and conversely. The two quotient coordinates of a pair then determine one another. By Lemma 6.1 a nontrivial quotient of \(S\) surjects onto its simple projective quotient. Only one factor of \(H\) can map nontrivially to this simple group, since the images are normal and commute. Its own projective quotient must be isomorphic to that of \(S\), hence the two dimensions agree by the order formula. Lemma 6.1 gives a similitude intertwining these two representations up to signs, contrary to Lemma 5.1.
+\end{proof}
+
+\section{Congruence subgroups supported at one prime}
+
+For a tuple as in Theorem A write \(\Gamma\) for its closed adelic image. For each prime \(\ell\) put
+\[
+ S_\ell=\prod_i\operatorname{Sp}_{2d_i}(\mathbb Z_\ell),\qquad
+ \mathfrak s_\ell=\bigoplus_i\mathfrak{sp}_{2d_i}(\mathbb Z_\ell).
+\]
+Write \(S_\ell(k)\) for the kernel of reduction modulo \(\ell^k\), with \(S_\ell(0)=S_\ell\). Distinguish the projection \(G_\ell\) of \(\Gamma\) from the subgroup \(H_\ell\) of \(S_\ell\) whose extension by identity at all other primes lies in \(\Gamma\). Thus \(H_\ell\) is closed and normal in \(G_\ell\).
+
+Take a positive circuit around any puncture of the common good locus. In the product write its image as \(I+N_v\), with each entry of \(N_v\) of square zero, allowing zero at good fibers. For every \(x\in\mathbb Z_\ell\),
+\[
+ I+xN_v\in H_\ell. \tag{21}
+\]
+Indeed take integer powers with exponents converging in \(\widehat{\mathbb Z}\) to \(x\) at \(\ell\) and zero elsewhere. The binomial expansion is linear at every prime. The same holds for all \(G_\ell\)-conjugates. Write \(\mathcal N_\ell\) for the compact set of these matrices \(N_v\) and their conjugates, with zero adjoined. Each belongs to \(\mathfrak s_\ell\) by differentiating the symplectic identity for the line.
+
+\begin{stmt}{Lemma 7.1}
+If the integral span of \(\mathcal N_\ell\) contains \(\ell^a\mathfrak s_\ell\), then \(H_\ell\) contains \(S_\ell(2a+1)\).
+\end{stmt}
+
+\begin{proof}
+For each \(k\ge2a+1\) and \(X\in\mathfrak s_\ell\) write \(\ell^a X=\sum b_j N_j\) in that span. The product of the elements \(I+\ell^{k-a} b_j N_j\) is \(I+\ell^k X\) modulo \(\ell^{k+1}\), since \(2(k-a)\ge k+1\). This covers the image of \(S_\ell(k)\) at depth \(k+1\), as reduction of the Lie algebra is surjective even at two. Indeed the defining linear equation identifies it with symmetric matrices by multiplication by the form matrix, and the leading term of a congruence element satisfies that equation modulo \(\ell\). Correct successively at each depth and use closedness.
+\end{proof}
+
+For \(\ell>B_g(U)\) the reduction of \(H_\ell\) is a normal subgroup of the full product by Proposition 6.2. Its projection to each factor contains a noncentral transvection by Lemma 4.1. Commutation with the one factor produces a normal subgroup supported there with nontrivial projective image (choose a noncommuting projective element). By simplicity modulo center and perfectness this gives the whole factor.
+
+The span of \(\mathcal N_\ell\) is also full modulo \(\ell\). To see this, identify each symplectic Lie algebra with the symmetric tensors via the alternating form, taking \(x^2\) to \(u\mapsto\langle u,x\rangle x\). Its conjugation module is irreducible. From a nonzero symmetric tensor \(Z\) the coefficient of \(t^2\) in the action of \(I+tN_x\), where \(N_x(u)=\langle u,x\rangle x\), yields a nonzero multiple of \(x^2\) for a suitable \(x\). Indeed this coefficient is the contraction by the square of the covector \(\langle\cdot,x\rangle\), times \(x^2\). A nonzero quadratic form cannot vanish everywhere in odd characteristic. Interpolating at \(0,\pm1\) recovers the coefficient. All squares then occur by transitivity and span by polarization. In the joint span subtract a conjugate under one factor to isolate a nonzero tensor there, using the available transvection direction and the full residual image. This gives every summand. Lifting the span by a unit minor, Lemma 7.1 with \(a=0\) and the surjection modulo \(\ell\) prove
+\[
+                    H_\ell=S_\ell \quad(\ell>B_g(U)). \tag{22}
+\]
+This argument controls the prime in the adelic group itself, including possible intersections of division fields at different primes.
+
+\section{Uniformity at a fixed prime}
+
+Fix \(\ell\), including possibly two. We prove that the exponents \(a\) needed in Lemma 7.1 can be bounded in terms of \(\ell,g,U,r\). Suppose otherwise. There is then a sequence of tuples for which the spans fail to contain \(\ell^j\mathfrak s_\ell\) at the \(j\)th term. Pass to a subsequence of constant dimensions. Diagonal extraction gives simultaneous limits \(G\) and \(\mathcal N\) of the projected groups \(G_{\ell,j}\) and sets \(\mathcal N_{\ell,j}\) of \S{}7. Indeed at each depth there are only finitely many possible subsets of a fixed finite matrix ring. Take subsequences for eventual equality at each depth, then take inverse limits of the stabilized sets, whose transition maps are surjective. This works for unbounded numbers of punctures. In particular every point of either limit is approximated along the sequence, and simultaneous matrix operations pass to the limit. We have
+\[
+ \operatorname{Ad}(G)\mathcal N=\mathcal N,\qquad
+ I+xN\in G\quad(N\in\mathcal N,\ x\in\mathbb Z_\ell).
+\]
+Each \(N\) is square zero. Put \(\mathfrak w=\operatorname{span}_{\mathbb Q_\ell}\mathcal N\) and \(\mathfrak s=\mathfrak s_\ell\otimes\mathbb Q_\ell\). The space \(\mathfrak w\) is a Lie subalgebra. For \(N\in\mathcal N\) and \(Z\in\mathfrak w\), the coefficient of \(x\) in \((I+xN)Z(I-xN)\) is \([N,Z]\) and belongs to \(\mathfrak w\), by interpolation over \(\mathbb Q_\ell\).
+
+\subsection{Each projection is full}
+
+Write \(V_i=\mathbb Q_\ell^{2d_i}\) and \(G_i\) for the projection of \(G\). This is the limit of the individual images. In particular every open subgroup of \(G_i\) acts irreducibly on \(V_i\) by Lemma 4.2 and its second consequence. For each \(i\) some \(N\in\mathcal N\) has rank-one projection to this factor. For each term choose a circuit with \(m_v\le D\) there and pass to a convergent subsequence of its tuples. Rank one persists since the primitive direction has a unit coordinate and the widths are bounded.
+
+The projection of \(\mathfrak w\) contains the squares of all vectors in the \(G_i\)-orbit of a nonzero direction vector \(x\) of this transvection, under the identification of \S{}7. The orbit spans \(V_i\). Join two vectors of the orbit when their pairing is nonzero. The spans of the connected components are mutually orthogonal and their sum is all of \(V_i\). Each is nondegenerate, as its radical is orthogonal to all of \(V_i\). Thus the sum is direct and there are finitely many components. Their spans are permuted by \(G_i\) with open stabilizers, since stabilizers are closed of finite index. Irreducibility for open subgroups implies connectedness.
+
+For a nonorthogonal pair the bracket of their squares is a nonzero multiple of the symmetric cross term. More explicitly, let \(x\odot y\) correspond to \(u\mapsto\langle u,x\rangle y+\langle u,y\rangle x\). Then \([N_x,N_y]=\langle y,x\rangle x\odot y\). Along a path, if \(x\odot y\) is available and \(\langle y,z\rangle\ne0\), its bracket with \(N_z\) is
+\[
+ \langle z,y\rangle x\odot z+\langle z,x\rangle y\odot z .
+\]
+This produces \(x\odot z\) since \(y\odot z\) is available. Thus the projection of \(\mathfrak w\) equals \(\mathfrak{sp}(V_i)\).
+
+It follows that \(G_i\) is open. In fact finitely many projected elements of \(\mathcal N\) span this algebra, hence their integral span contains a power of \(\ell\) times the integral algebra. The proof of Lemma 7.1 applies to their lines in \(G_i\). The adjoint module \(\mathfrak{sp}(V_i)\) is irreducible under \(G_i\) since the interpolation argument of \S{}7 applies with all sufficiently small parameters for every integral direction. Equivalently, stability for these parameters gives stability for all parameters over \(\mathbb Q_\ell\) by polynomial continuation, then for the full symplectic group by generation.
+
+\subsection{Eliminating a diagonal in the limit}
+
+Suppose \(\mathfrak w\) is proper in \(\mathfrak s\). Since it surjects onto each irreducible summand, two summands are linked by an equivariant linear isomorphism \(\Lambda\) for which
+\[
+          Z_j=\Lambda(Z_i)\quad\text{for all } Z\in \mathfrak w. \tag{23}
+\]
+Indeed choose a minimal subtuple on which surjectivity fails. In the image on this subtuple, the kernel of projection to all but the last summand is a submodule of the last summand. It cannot be the whole summand, since that and minimality would give surjectivity. Thus it is zero. The last coordinate is now an equivariant map from the direct sum of the others. A nonzero restriction is an isomorphism by irreducibility. Here we also use the Lie bracket. The map is a Lie homomorphism, so any further summand must have image centralizing the whole last algebra, hence zero. The center is zero since a central matrix commutes with every \(N_x\) and therefore preserves every line, whereas a scalar in the symplectic Lie algebra is zero. This proves (23). In particular \(d_i=d_j\) by dimension.
+
+Choose \(N\in\mathcal N\) with \(N_i\) of rank one. Then \(N_j\) has rank one too. For a square-zero element \(N_0\) of rank \(h\) in a symplectic Lie algebra the operator
+\[
+          \big(\operatorname{Ad}(I+N_0)-I\big)^2(Z)=-2N_0 Z N_0
+\]
+has rank \(h(h+1)/2\) on that algebra. Indeed, on symmetric tensors the operator applies \(N_0\) in both slots and multiplies by two. Its image is the symmetric square of the image of \(N_0\). Equivariance for \(I+N\in G\) equates these ranks. Hence \(\Lambda\) maps a rank-one element to a rank-one element. It does so on the entire orbit under \(G_i\). On directions this orbit contains a nonempty open subset of \(V_i\), since the group is open. For instance small symplectic basis changes moving a fixed first vector to any nearby vector are obtained by rescaling its partner to restore the pairing and orthogonalizing the other pairs successively. The minors of size two of \(\Lambda(x^2)\) are polynomials in \(x\) vanishing on that open subset. They vanish identically.
+
+We spell out the resulting linearity. Using the symplectic form matrix \(J_i\) to identify \(X\mapsto J_i X\) sends \(N_x\) to \((J_i x)(J_i x)^t\) (so setting \(y=J_i x\) puts \(N_x\) into the symmetric rank-one form \(yy^t\), and \(F=J_j^{-1}\tilde F J_i\) returns to \(\Lambda(N_x)=c N_{Fx}\)). In these symmetric-matrix coordinates, \(\Lambda\) sends \(yy^t\) to a symmetric rank-one matrix of quadratic polynomials. Over the rational function field it equals \(c\,u u^t\), where the entries of \(u\) are relatively prime as a collection of polynomials, obtained by removing the common divisor from a nonzero column. The entries are homogeneous of equal degree when nonzero. The factor \(c\) is polynomial since no irreducible polynomial divides every \(u_k^2\). The direction cannot be constant since \(\Lambda\) is invertible and the squares span. Degree two therefore forces \(u=\tilde F y\) for a linear map \(\tilde F\) and \(c\) a nonzero constant, yielding \(F=J_j^{-1}\tilde F J_i\). The map \(F\) is invertible since \(\Lambda\) kills no nonzero square. Equivariance gives \(g_j F=\pm Fg_i\) for every \(g\in G\), with a single sign per element since a linear map preserving every line is scalar. The pulled-back alternating form is invariant under \(G_i\) and hence proportional to the given one. Indeed after using the latter to identify with the dual, the resulting endomorphism commutes with small transvections in every direction and so is scalar. The projection of \(G\) to this pair is the limit of the corresponding two-factor images by reduction at each fixed depth. This gives the forbidden similitude of Lemma 5.2. We conclude \(\mathfrak w=\mathfrak s\).
+
+\subsection{Return to the integral group}
+
+Choose a basis of \(\mathfrak s\) from \(\mathcal N\) and let \(a\) be the valuation of its determinant in an integral basis. Approximations from every sufficiently late term have the same determinant valuation by reduction modulo \(\ell^{a+1}\). Their span contains \(\ell^a\mathfrak s_\ell\) by the adjugate formula. This contradicts the assumed failures. We have proved the required uniform bound at the fixed prime.
+
+By (22) only finitely many primes have to be treated in this way. Take the product of their powers \(\ell^{2a+1}\) with the uniform exponents just proved. The projected factors supported at one prime actually lie in \(\Gamma\) by (21) and Lemma 7.1. Closedness therefore gives the full product of the corresponding congruence groups. Finally \(D\ll_g U\) and \(q\ll_g U^3\) by (13), so (7) and (20) give \(B_g(U)\ll_g U^{6g(2g+1)^2}\). This proves Theorem A.
+
+\section{Integral homomorphisms and arbitrary levels}
+
+Choose a single positive level \(M\) divisible by the levels from Theorem A for one and for two factors with the given bounds. Use \(H_0=2M\). The image of any subgroup of index at most two in the absolute Galois group on a single Tate module contains every transvection \(I+H_0N_x\) for integral \(x\), since the elements \(I+MN_x\) occur and their squares suffice. The same conclusion holds for an individual supported factor of a pair of geometrically nonisogenous members. These statements follow from compactness of the profinite Galois image and Theorem A.
+
+Two elementary consequences over \(\mathbb Z_\ell\) will be useful.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If a sublattice of the standard module is stable under these transvections and contains a primitive vector \(v\), then it contains \(H_0\) times the standard module. Indeed it contains \(H_0 x\) for every \(x\) pairing to a unit with \(v\). Those \(x\) span, since in a symplectic basis with \(v\) first vector one can add any of the other basis directions orthogonal to \(v\) to its partner.
+\item
+  If a matrix \(S\) modulo \(\ell^k\) commutes with all these transvections, \(H_0 S\) is scalar. Indeed the commutator relation reads \([H_0 S,N_x]=0\) for every direction. Testing on a vector pairing to one with \(x\) shows that \(H_0 S\) preserves each primitive line. Apply this to the basis vectors and their pairwise sums.
+\end{enumerate}
+
+These assertions require no inversion of \(H_0\) in the residue ring. Over \(\mathbb Q_\ell\) a matrix centralizing any open subgroup of the symplectic group is scalar by the same calculation.
+
+If \(A,B\) are geometrically nonisogenous and \(T:A[\ell^k]\to B[\ell^k]\) is equivariant, the supported transvections on the source give \(H_0 T N_x=0\) for all \(x\). Hence \(H_0T=0\). This also covers different dimensions.
+
+Now suppose that \(A,B\) are geometrically isogenous. Their geometric endomorphism rings are \(\mathbb Z\). Indeed the geometric endomorphism group is a finite free lattice and its tensor with \(\mathbb Z_\ell\) injects into endomorphisms of the Tate module \cite[{Theorem 12.5}]{M}. A finite extension defines all its generators, and the image over that extension is still open by Theorem A. The rational centralizer just computed gives rank one and the identity is primitive since it does not kill any nontrivial full torsion group. Thus the geometric Hom lattice also has rank one, by composing with a quasi-inverse isogeny. Choose a generator \(P:A\to B\). It is an isogeny by simplicity. Its Galois action is a sign character \(\chi\), possibly trivial.
+
+The integral Tate matrix of \(P\) has a unit entry at every \(\ell\). Otherwise \(P\) kills \(A[\ell]\) and factors through multiplication by \(\ell\) \cite[{Lemma 12.6 and its proof}]{M}, contradicting primitivity. Its image lattice is stable for the kernel of \(\chi\) on the target. By consequence 1 it contains \(H_0\) times the target lattice. Hence \(R_\ell=H_0 P^{-1}\) is integral on Tate modules and transforms by the same character. Reduce it modulo \(\ell^k\).
+
+For an arbitrary equivariant \(T:A[\ell^k]\to B[\ell^k]\), the endomorphism \(S=R_\ell T\) transforms by \(\chi\). By consequence 2, \(H_0 S\) is scalar modulo \(\ell^k\). If \(\chi\) is trivial, multiplying by \(P\) shows that \(H_0^2T\) is a scalar multiple of the \(K\)-homomorphism \(P\). If \(\chi\) is nontrivial, a sign change fixes the scalar and also negates it, giving \(2H_0 S=0\) and hence \(2H_0^2 T=0\). This includes all powers of two.
+
+Taking \(E=2H_0^2\) and using the Chinese remainder theorem on the Hom lattice gives the asserted bound for every \(n\). If \(T\) is an isomorphism and \(n>E\), then \(ET\ne0\), so some nonzero \(K\)-homomorphism exists and it is an isogeny by simplicity. The only use of similitudes in the proof was to exclude correlations between two large symplectic images. It imposes no pairing condition on \(T\). This proves Theorem B.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{ADW}
+
+\bibitem[ADW]{ADW} S. Arias-de-Reyna, L. Dieulefait and G. Wiese, Classification of subgroups of symplectic groups over finite fields containing a transvection, \emph{Demonstratio Math.} 49 (2016), 129--148.
+
+\bibitem[AGP]{AGP} S. Arias-de-Reyna, W. Gajda and S. Petersen, Big monodromy theorem for abelian varieties over finitely generated fields, \emph{J. Pure Appl. Algebra} 217 (2013), 218--229.
+
+\bibitem[BT]{BT} B. Bakker and J. Tsimerman, \(p\)-torsion monodromy representations of elliptic curves over geometric function fields, \emph{Ann. of Math.} 184 (2016), 709--744.
+
+\bibitem[GS]{GS} S. Grushevsky and R. Salvati Manni, Theta functions of arbitrary order and their derivatives, \emph{J. reine angew. Math.} 590 (2006), 31--43. Author version math/0412468.
+
+\bibitem[H]{H} C. Hall, An open-image theorem for a general class of abelian varieties, \emph{Bull. London Math. Soc.} 43 (2011), 703--711.
+
+\bibitem[HY]{HY} C. Huang, Isogeny estimates via quantitative equidistribution, Harvard Algebraic Dynamics seminar, 10 December 2026, announcement of joint work with J. W. Yap.
+
+\bibitem[I]{I} L. Illusie, Grothendieck and vanishing cycles, \emph{Ann. Fac. Sci. Toulouse Math.} (6) 30 (2021), 83--115.
+
+\bibitem[LY]{LY} N. Looper and J. W. Yap, Uniform boundedness of small points on abelian varieties over function fields, arXiv:2603.23396 (2026).
+
+\bibitem[M]{M} J. S. Milne, Abelian varieties, in \emph{Arithmetic Geometry}, Chapter V, Springer, 1986, 103--150. Numbering as in the author\textquotesingle s revised text.
+
+\bibitem[Mu]{Mu} D. Mumford, \emph{Abelian Varieties}, Tata Institute of Fundamental Research Studies in Mathematics 5, Oxford University Press, 1970.
+
+\bibitem[S]{S} F. Sajadi, Frey-Mazur theorem for semistable elliptic curves over function fields, arXiv:2610.21529 (2026).
+
+\bibitem[VZ]{VZ} E. Viehweg and K. Zuo, A characterization of certain Shimura curves in the moduli stack of abelian varieties, \emph{J. Differential Geom.} 66 (2004), 233--287. Equation numbering as in math/0207228.
+
+\end{thebibliography}
+
+\end{document}
